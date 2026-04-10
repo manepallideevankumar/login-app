@@ -1,0 +1,271 @@
+/* ── Variables ─────────────────────────────────── */
+:root {
+  --bg:        #0c0e14;
+  --surface:   #13151e;
+  --border:    #252836;
+  --border-focus: #5b6af0;
+  --accent:    #5b6af0;
+  --accent-glow: rgba(91,106,240,0.35);
+  --text:      #e8eaf2;
+  --muted:     #6b6f84;
+  --error:     #f05b7a;
+  --success:   #4ade80;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius:    14px;
+  --transition: 0.22s ease;
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ──────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Ambient glow background ───────────────────── */
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.scene::before {
+  content: '';
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(91,106,240,0.18) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+  animation: pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%,-55%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%,-55%) scale(1.08); }
+}
+
+/* ── Card ──────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 44px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.03),
+              0 30px 80px rgba(0,0,0,0.55);
+  animation: slideUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card header ───────────────────────────────── */
+.card__header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: inline-block;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+  animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.card__header h1 {
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.card__header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+/* ── Form fields ───────────────────────────────── */
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  transition: color var(--transition);
+}
+
+.field:focus-within label { color: var(--accent); }
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input::placeholder { color: var(--muted); font-weight: 300; }
+
+input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* error state */
+.field.has-error input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(240,91,122,0.2);
+}
+
+.error-msg {
+  display: none;
+  color: var(--error);
+  font-size: 0.78rem;
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+.field.has-error .error-msg { display: block; }
+
+/* ── Password wrapper ──────────────────────────── */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input { padding-right: 44px; }
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition);
+}
+
+.toggle-pw:hover { color: var(--text); }
+.toggle-pw svg { width: 18px; height: 18px; }
+
+/* ── Login button ──────────────────────────────── */
+.btn-login {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background var(--transition), transform var(--transition),
+              box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(91,106,240,0.35);
+}
+
+.btn-login:hover {
+  background: #4a59e0;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(91,106,240,0.5);
+}
+
+.btn-login:active { transform: translateY(0); }
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.btn-login:hover .btn-arrow { transform: translateX(4px); }
+
+/* ── Success message ───────────────────────────── */
+.success-msg {
+  margin-top: 16px;
+  background: rgba(74,222,128,0.1);
+  border: 1px solid rgba(74,222,128,0.3);
+  color: var(--success);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Footer note ───────────────────────────────── */
+.footer-note {
+  text-align: center;
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-top: 28px;
+}
+
+.footer-note a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.footer-note a:hover { color: #7a88f5; }
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 480px) {
+  .card { padding: 36px 28px; margin: 16px; }
+}
